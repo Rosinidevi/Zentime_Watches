@@ -1,0 +1,191 @@
+{
+ "_liked_by": "[\"Administrator\"]",
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-04 12:19:12.760884",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "details_section",
+  "customer",
+  "watch_item",
+  "watch_base_price",
+  "customizations_section",
+  "watch_design_customization",
+  "engraving",
+  "packaging_customization",
+  "watch_design_details_section",
+  "watch_colour",
+  "dial_design",
+  "watch_design_cost",
+  "engraving_details_section",
+  "engraving_text",
+  "engraving_cost",
+  "packaging_details_section",
+  "box_colour",
+  "box_design",
+  "packaging_cost",
+  "cost_details_section",
+  "total_customization_cost",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "details_section",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "watch_item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Watch Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "watch_base_price",
+   "fieldtype": "Currency",
+   "label": "Watch Base Price"
+  },
+  {
+   "fieldname": "customizations_section",
+   "fieldtype": "Section Break",
+   "label": "Customizations"
+  },
+  {
+   "default": "0",
+   "fieldname": "watch_design_customization",
+   "fieldtype": "Check",
+   "label": "Watch Design Customization"
+  },
+  {
+   "default": "0",
+   "fieldname": "engraving",
+   "fieldtype": "Check",
+   "label": "Engraving"
+  },
+  {
+   "default": "0",
+   "fieldname": "packaging_customization",
+   "fieldtype": "Check",
+   "label": "Packaging Customization"
+  },
+  {
+   "depends_on": "eval:doc.watch_design_customization",
+   "fieldname": "watch_design_details_section",
+   "fieldtype": "Section Break",
+   "label": "Watch Design Details"
+  },
+  {
+   "fieldname": "watch_colour",
+   "fieldtype": "Select",
+   "label": "Watch Colour",
+   "options": "Black\nSilver\nGold\nRose Gold\nBlue"
+  },
+  {
+   "fieldname": "dial_design",
+   "fieldtype": "Data",
+   "label": "Dial Design"
+  },
+  {
+   "fieldname": "watch_design_cost",
+   "fieldtype": "Currency",
+   "label": "Watch Design Cost"
+  },
+  {
+   "depends_on": "eval:doc.engraving",
+   "fieldname": "engraving_details_section",
+   "fieldtype": "Section Break",
+   "label": "Engraving Details"
+  },
+  {
+   "fieldname": "engraving_text",
+   "fieldtype": "Data",
+   "label": "Engraving Text"
+  },
+  {
+   "fieldname": "engraving_cost",
+   "fieldtype": "Currency",
+   "label": "Engraving Cost"
+  },
+  {
+   "depends_on": "eval:doc.packaging_customization",
+   "fieldname": "packaging_details_section",
+   "fieldtype": "Section Break",
+   "label": "Packaging Details"
+  },
+  {
+   "fieldname": "box_colour",
+   "fieldtype": "Select",
+   "label": "Box Colour",
+   "options": "Black\nWhite\nRed\nBlue\nGold"
+  },
+  {
+   "fieldname": "box_design",
+   "fieldtype": "Data",
+   "label": "Box Design"
+  },
+  {
+   "fieldname": "packaging_cost",
+   "fieldtype": "Currency",
+   "label": "Packaging Cost"
+  },
+  {
+   "fieldname": "cost_details_section",
+   "fieldtype": "Section Break",
+   "label": "Cost details"
+  },
+  {
+   "fieldname": "total_customization_cost",
+   "fieldtype": "Currency",
+   "label": "Total Customization Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Watch Customization",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-12 00:50:31.238487",
+ "modified_by": "Administrator",
+ "module": "Zentime",
+ "name": "Watch Customization",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

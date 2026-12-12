@@ -1,0 +1,166 @@
+{
+ "_liked_by": "[\"Administrator\"]",
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:WSO-.YYYY.-####",
+ "creation": "2026-12-04 23:27:24.611566",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_rhdq",
+  "amended_from",
+  "naming_series",
+  "warranty_claim",
+  "customer",
+  "item_code",
+  "serial_no",
+  "service_status",
+  "service_decision",
+  "service_work_section",
+  "assigned_technician",
+  "inspection_findings",
+  "parts_used",
+  "operations",
+  "section_break_ibod",
+  "total_service_cost",
+  "stock_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_rhdq",
+   "fieldtype": "Section Break",
+   "label": "Service Details"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Warranty Service Order",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "WSO-.YYYY.-####"
+  },
+  {
+   "fieldname": "warranty_claim",
+   "fieldtype": "Link",
+   "label": "Warranty Claim",
+   "options": "Warranty Claim"
+  },
+  {
+   "fetch_from": "warranty_claim.customer_name",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "warranty_claim.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item code",
+   "options": "Item"
+  },
+  {
+   "fetch_from": "warranty_claim.serial_no",
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial No",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "service_status",
+   "fieldtype": "Select",
+   "label": "Service Status",
+   "options": "Open\nIn Progress\nWaiting for Parts\nQuality Check\nCompleted\nCancelled"
+  },
+  {
+   "depends_on": "eval:doc.service_decision == \"Repair\"",
+   "fieldname": "service_work_section",
+   "fieldtype": "Section Break",
+   "label": "Service Work"
+  },
+  {
+   "fieldname": "service_decision",
+   "fieldtype": "Select",
+   "label": "Service Decision",
+   "options": "\nRepair\nReplace"
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "label": "Assigned Technician",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "inspection_findings",
+   "fieldtype": "Small Text",
+   "label": "Inspection Findings"
+  },
+  {
+   "fieldname": "parts_used",
+   "fieldtype": "Table",
+   "label": "Parts used",
+   "options": "Warranty Service Part"
+  },
+  {
+   "fieldname": "section_break_ibod",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_service_cost",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Total Service Cost"
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "options": "Stock Entry"
+  },
+  {
+   "fieldname": "operations",
+   "fieldtype": "Table",
+   "label": "Operations",
+   "options": "BOM Operation"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-07 19:16:46.771031",
+ "modified_by": "Administrator",
+ "module": "Zentime",
+ "name": "Warranty Service Order",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

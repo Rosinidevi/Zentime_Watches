@@ -279,3 +279,24 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doc_events = {
+    "Job Card": {
+        "validate": "zentime.overrides.job_card.validate_downtime"
+    },
+     "Watch Customization": {
+        "after_insert": "zentime.events.log_watch_customization",
+        "on_update": "zentime.events.log_watch_customization"
+    },
+    "Sales Order": {
+        "validate": "zentime.overrides.advance_payment.calculate_advance",
+
+        "before_submit": "zentime.overrides.advance_payment.validate_advance"
+}
+
+}
+doctype_js={
+    "Sales Order": "public/js/sales_order.js",
+    "Warranty Claim": "public/js/warrantyclaim.js",
+    "Warranty Service Order": "public/js/warrantyservice.js",
+    "Warranty Rework": "public/js/warrantyrework.js"
+}

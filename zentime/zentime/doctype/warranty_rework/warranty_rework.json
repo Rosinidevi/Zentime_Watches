@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "WR-.YYYY.-.#####",
+ "creation": "2026-12-07 16:35:13.697449",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "warranty_details_section",
+  "warranty_service_order",
+  "warranty_claim",
+  "customer",
+  "item_code",
+  "serial_no",
+  "defect",
+  "repair_details_section",
+  "repair_operations",
+  "assigned_technician",
+  "repair_start_date",
+  "repair_completion_date",
+  "status_section",
+  "rework_status",
+  "repair_remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "warranty_details_section",
+   "fieldtype": "Section Break",
+   "label": "Warranty Details"
+  },
+  {
+   "fieldname": "warranty_service_order",
+   "fieldtype": "Link",
+   "label": "Warranty Service Order",
+   "options": "Warranty Service Order"
+  },
+  {
+   "fetch_from": "warranty_service_order.warranty_claim",
+   "fieldname": "warranty_claim",
+   "fieldtype": "Link",
+   "label": "Warranty Claim",
+   "options": "Warranty Claim"
+  },
+  {
+   "fetch_from": "warranty_service_order.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "fetch_from": "warranty_service_order.item_code",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item Code",
+   "options": "Item"
+  },
+  {
+   "fetch_from": "warranty_service_order.serial_no",
+   "fieldname": "serial_no",
+   "fieldtype": "Link",
+   "label": "Serial No",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "defect",
+   "fieldtype": "Small Text",
+   "label": "Defect"
+  },
+  {
+   "fieldname": "repair_details_section",
+   "fieldtype": "Section Break",
+   "label": "Repair Details"
+  },
+  {
+   "fieldname": "repair_operations",
+   "fieldtype": "Table",
+   "label": "Repair Operations",
+   "options": "Warranty Repair Operation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "label": "Assigned Technician",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "repair_start_date",
+   "fieldtype": "Datetime",
+   "label": "Repair Start Date"
+  },
+  {
+   "fieldname": "repair_completion_date",
+   "fieldtype": "Datetime",
+   "label": "Repair Completion Date"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "rework_status",
+   "fieldtype": "Select",
+   "label": "Rework Status",
+   "options": "Pending\nIn Progress\nCompleted\nQuality Inspection\nClosed"
+  },
+  {
+   "fieldname": "repair_remarks",
+   "fieldtype": "Small Text",
+   "label": "Repair Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Warranty Rework",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-07 19:12:03.107056",
+ "modified_by": "Administrator",
+ "module": "Zentime",
+ "name": "Warranty Rework",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
